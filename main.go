@@ -3,6 +3,8 @@ package main
 import (
 	"fmt"
 	"os"
+
+	"github.com/jedib0t/go-pretty/v6/table"
 )
 
 func main() {
@@ -15,13 +17,17 @@ func main() {
 			continue
 		}
 
-		fmt.Printf("\nConverted %s\n", timecode)
-		fmt.Println("========")
+		t := table.NewWriter()
+		t.AppendHeader(table.Row{fmt.Sprintf("Converted %s", timecode)})
+		row := table.Row{}
 		for _, speedRate := range stdConvTimes {
 			newSeconds := speedUpTime(seconds, speedRate)
-			timeSaved := secondsToTimecode(seconds-newSeconds)
+			timeSaved := secondsToTimecode(seconds - newSeconds)
 			newTimecode := secondsToTimecode(newSeconds)
-			fmt.Printf("\n%vx:\nNew timecode %s\nTime saved: %s\n", speedRate, newTimecode, timeSaved)
+			row = append(row, fmt.Sprintf("%vx\nNew time:   %s\nTime saved: %s", speedRate, newTimecode, timeSaved))
 		}
+		t.AppendRow(row)
+		fmt.Println(t.Render())
+		fmt.Printf("\n")
 	}
 }

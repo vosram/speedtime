@@ -57,5 +57,5 @@ func secondsToTimecode(seconds int) string {
 	if hoursVal > 0 {
 		return fmt.Sprintf("%02d:%02d:%02d", hoursVal, minutesVal, secondsVal)
 	}
-		return fmt.Sprintf("%02d:%02d", minutesVal, secondsVal)
+	return fmt.Sprintf("%02d:%02d", minutesVal, secondsVal)
 }
